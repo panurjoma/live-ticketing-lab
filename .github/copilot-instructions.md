@@ -15,6 +15,8 @@ This repo is an interview-preparation lab: a local ticket-booking system for a s
 - When a change teaches a concept, add or update a short note in `docs/concepts/`.
 
 ## Agents and handoffs
+Diagram: `docs/AGENTS.md`.
+
 Custom agents live in `.github/agents/`. Start with `router`: it reads the issue, picks the agent by the paths the issue touches, and hands off. Path-scoped standards live in `.github/instructions/` and load automatically by file path.
 
 | Touching | Agent | Standards file |
