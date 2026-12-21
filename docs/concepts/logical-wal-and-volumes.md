@@ -7,4 +7,4 @@ A replication slot makes PostgreSQL keep WAL until the consumer confirms it. A s
 
 ## What a volume protects, and what it does not
 - Protects: data surviving `docker compose down` and container recreation (`postgres-data`, `cockroach-data`).
-- Does not protect: `docker compose down -v` or deleting the volume; disk failure on the host; logical mistakes (a bad `DELETE` is durably stored); a single node is not replicated. Real durability needs backups, replicas and for CockroachDB a replication factor above one (three nodes in M5).
+- Does not protect: `docker compose down -v` or deleting the volume; disk failure on the host; logical mistakes (a bad `DELETE` is durably stored); a single node is not replicated. Real durability needs backups, replicas and for CockroachDB a replication factor above one (three nodes in #35).
