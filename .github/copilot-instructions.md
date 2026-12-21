@@ -13,3 +13,21 @@ This repo is an interview-preparation lab: a local ticket-booking system for a s
 - Every service emits OpenTelemetry traces and metrics, and propagates `traceparent` through HTTP, the outbox row and Kafka headers.
 - Configuration comes from environment variables; defaults match `infra/compose.yaml`.
 - When a change teaches a concept, add or update a short note in `docs/concepts/`.
+
+## Agents and handoffs
+Custom agents live in `.github/agents/`. Start with `router`: it reads the issue, picks the agent by the paths the issue touches, and hands off. Path-scoped standards live in `.github/instructions/` and load automatically by file path.
+
+| Touching | Agent | Standards file |
+|---|---|---|
+| Any new issue (entry point) | `router` | - |
+| `services/**` | `service-dev` | `services.instructions.md` |
+| `infra/postgres`, `infra/cockroach`, `infra/kafka`, `infra/debezium`, SQL, outbox, consumers | `data-events` | `data-events.instructions.md` |
+| `analytics/**` | `analytics` | `analytics.instructions.md` |
+| `infra/compose.yaml`, `observability/**`, `load/**`, CI | `platform` | `platform.instructions.md` |
+| Any finished diff | `reviewer` | - |
+
+Handoff rules:
+- One issue = one agent at a time. If the work crosses a boundary (for example a service needs a new outbox column), finish the current layer, then hand off with the contract (table, topic, schema, header) stated explicitly.
+- Contracts between layers are the only shared surface: SQL schema, Kafka topic and key, event schema, HTTP API, `traceparent` propagation. Change them only in the owning agent's area.
+- Always end with `reviewer`, which checks the diff against the issue's "How to check it" and flags out-of-scope changes.
+- Design questions (trade-offs, decision records) stay with the agent owning the area and are written to `docs/decisions/`.
