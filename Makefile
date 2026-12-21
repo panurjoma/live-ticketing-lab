@@ -1,4 +1,4 @@
-.PHONY: test lint up down
+.PHONY: test lint up down psql crdb
 
 test:
 	uv run pytest
@@ -13,3 +13,9 @@ up:
 
 down:
 	docker compose -f infra/compose.yaml down
+
+psql:
+	docker compose -f infra/compose.yaml exec postgres psql -U lab -d orders
+
+crdb:
+	docker compose -f infra/compose.yaml exec cockroach cockroach sql --insecure
