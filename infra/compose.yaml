@@ -1,4 +1,35 @@
 services:
+  postgres:
+    image: postgres:16.6
+    command: ["postgres", "-c", "wal_level=logical"]
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+      POSTGRES_DB: orders
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d orders"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  cockroach:
+    image: cockroachdb/cockroach:v24.3.5
+    command: ["start-single-node", "--insecure"]
+    ports:
+      - "26257:26257"
+      - "8081:8080"
+    volumes:
+      - cockroach-data:/cockroach/cockroach-data
+    healthcheck:
+      test: ["CMD", "cockroach", "sql", "--insecure", "-e", "SELECT 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
   booking:
     build:
       context: ..
@@ -10,3 +41,7 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+volumes:
+  postgres-data:
+  cockroach-data:
