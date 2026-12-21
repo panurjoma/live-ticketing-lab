@@ -3,6 +3,7 @@
 This repo is an interview-preparation lab: a local ticket-booking system for a sold-out sale. Read `README.md`, `docs/HANDOFF.md` and `docs/IMPLEMENTATION_PLAN.md` for context. Work is split into small GitHub issues (#2 to #44); each pull request implements exactly one issue.
 
 ## Rules
+- Only one pull request open and one working branch at a time, to avoid divergence. Merge the open PR, then branch the next issue from an up-to-date `main`. A PR uses `Closes #N` only for its own step issue; the plan index #1 is referenced with `Refs #1`.
 - Python 3.12, FastAPI, managed with uv. Lint with ruff, type-check with mypy.
 - Hexagonal architecture in every service: `domain/` (pure Python, no framework, database or Kafka imports), `application/` (use cases), `adapters/` (HTTP, SQL, Kafka, HTTP clients). Ports are `typing.Protocol` classes in `domain/` or `application/`.
 - Write the test first. Unit tests for the domain need no containers; integration tests use the Compose services and are marked `@pytest.mark.integration`.
