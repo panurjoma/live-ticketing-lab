@@ -47,6 +47,7 @@ _Last updated: 22 December 2026, with the pull request for #6._
 
 **Local run notes:**
 - `make up` starts everything; Grafana on http://localhost:3000 (no login), Prometheus :9090, Tempo :3200, Loki :3100, Kafka UI :8080, Connect :8083, CockroachDB console :8081.
+- Loki uses `observability/loki.yaml` (the image's bundled config with data under `/loki`), so logs survive container recreation.
 - Booking exports telemetry only when `OTEL_EXPORTER_OTLP_ENDPOINT` is set (Compose sets it), so unit tests need no collector.
 
 ## Suggested order with the time left
