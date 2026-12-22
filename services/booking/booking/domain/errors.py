@@ -16,3 +16,7 @@ class InvalidTransition(DomainError):
 
 class InvariantViolation(DomainError):
     """A change would make the inventory counts inconsistent (for example oversell)."""
+
+
+class ConcertNotFound(DomainError):
+    """No inventory exists for the requested concert."""
