@@ -45,6 +45,8 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_MIN_INSYNC_REPLICAS: 1
     ports:
       - "29092:29092"
     volumes:
@@ -83,6 +85,8 @@ services:
     image: ghcr.io/kafbat/kafka-ui:v1.0.0
     depends_on:
       kafka:
+        condition: service_healthy
+      connect:
         condition: service_healthy
     environment:
       KAFKA_CLUSTERS_0_NAME: lab

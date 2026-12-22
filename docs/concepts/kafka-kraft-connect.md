@@ -14,5 +14,6 @@ Connect is a runtime that runs connectors and stores their configuration, offset
 
 ## Local settings
 - Topic auto-creation is off, so topics are created on purpose (partition count matters: it can be increased later, never decreased, and increasing it changes the key-to-partition mapping).
-- Replication factor is 1 because there is one broker. This is not durable against a node loss.
+- Replication factor is 1 and `min.insync.replicas` is 1 on purpose: there is one broker, so this is not durable against a node loss. A real cluster uses RF 3 with `min.insync.replicas=2` and producers on `acks=all`.
+- Data lives in the `kafka-data` volume through `KAFKA_LOG_DIRS=/var/lib/kafka/data`. The image's default `log.dirs` is `/tmp`, so mounting a volume alone would store nothing.
 - Two listeners: `kafka:9092` for containers and `localhost:29092` for the host.
