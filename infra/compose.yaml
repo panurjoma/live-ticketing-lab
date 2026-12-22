@@ -30,6 +30,17 @@ services:
       timeout: 5s
       retries: 10
 
+  cockroach-migrate:
+    image: cockroachdb/cockroach:v24.3.5
+    depends_on:
+      cockroach:
+        condition: service_healthy
+    volumes:
+      - ./cockroach/migrations:/migrations:ro
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - for f in /migrations/*.sql; do echo "applying $$f"; cockroach sql --insecure --host=cockroach -f "$$f" || exit 1; done
+
   kafka:
     image: apache/kafka:3.9.0
     environment:
@@ -158,8 +169,12 @@ services:
       dockerfile: services/booking/Dockerfile
     environment:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      BOOKING_CRDB_URL: postgresql://root@cockroach:26257/booking?sslmode=disable
     depends_on:
-      - otel-collector
+      otel-collector:
+        condition: service_started
+      cockroach-migrate:
+        condition: service_completed_successfully
     ports:
       - "8000:8000"
     healthcheck:

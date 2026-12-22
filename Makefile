@@ -1,7 +1,10 @@
-.PHONY: test lint up down psql crdb
+.PHONY: test test-integration lint up down psql crdb migrate
 
 test:
 	uv run pytest
+
+test-integration:
+	uv run pytest -m integration
 
 lint:
 	uv run ruff check .
@@ -19,3 +22,6 @@ psql:
 
 crdb:
 	docker compose -f infra/compose.yaml exec cockroach cockroach sql --insecure
+
+migrate:
+	docker compose -f infra/compose.yaml run --rm cockroach-migrate

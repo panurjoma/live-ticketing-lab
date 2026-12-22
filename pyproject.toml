@@ -8,6 +8,8 @@ dependencies = [
     "opentelemetry-instrumentation-fastapi>=0.67b2",
     "opentelemetry-instrumentation-logging>=0.67b2",
     "opentelemetry-sdk>=1.46.2",
+    "psycopg-pool>=3.2",
+    "psycopg[binary]>=3.2",
     "uvicorn>=0.30",
 ]
 
@@ -23,7 +25,7 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-pythonpath = ["services/booking"]
+pythonpath = ["services/booking", "services/booking/tests"]
 testpaths = ["services"]
 markers = ["integration: needs the Docker Compose services"]
 addopts = "-m 'not integration'"
@@ -40,6 +42,6 @@ known-first-party = ["booking"]
 
 [tool.mypy]
 python_version = "3.12"
-mypy_path = "services/booking"
+mypy_path = "services/booking:services/booking/tests"
 explicit_package_bases = true
 strict = true
