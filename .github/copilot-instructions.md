@@ -34,3 +34,5 @@ Handoff rules:
 - Contracts between layers are the only shared surface: SQL schema, Kafka topic and key, event schema, HTTP API, `traceparent` propagation. Change them only in the owning agent's area.
 - Always end with `reviewer`, which checks the diff against the issue's "How to check it" and flags out-of-scope changes.
 - Design questions (trade-offs, decision records) stay with the agent owning the area and are written to `docs/decisions/`.
+- Every pull request updates the "Where things stand" section of `docs/HANDOFF.md` (status table, next step, plan changes), so any agent can take over from the latest state.
+- One issue at a time: branch from `main`, and do not start the next issue until the previous pull request is merged.

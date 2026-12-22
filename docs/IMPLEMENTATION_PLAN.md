@@ -50,6 +50,7 @@ Each concept gets code, a test or a drill, and a short note in `docs/concepts/`.
 - [ ] Query plans under load (`EXPLAIN (ANALYZE, BUFFERS)` before and after, `pg_stat_statements`, seeded with millions of rows)
 - [ ] Transactional outbox and outbox scaling (Debezium outbox router, outbox cleanup, partitioned outbox table, throughput test)
 - [ ] Debezium / CDC (replication slot, initial snapshot, slot lag alert when the connector stops)
+- [ ] Sink connectors and SMTs (catalog replica via JDBC sink, `ExtractNewRecordState`, `Filter` with `RecordIsTombstone`, `RegexRouter`, dead-letter topic)
 - [ ] Partition keys and hot partitions (`concert_id` key, per-partition lag panel during the spike)
 - [ ] Compacted topic (`concert.availability`, `cleanup.policy=compact`)
 - [ ] Tombstones (null value deletes a concert from the compacted topic; Debezium delete tombstones)
@@ -66,6 +67,7 @@ Each milestone is one branch and one pull request, tests first.
 | 0 | Repo skeleton | Compose file, Makefile, hexagonal service layout, CI with lint and tests; observability stack up (OTel collector, Prometheus, Grafana, Tempo, Loki) |
 | 1 | One purchase end to end | Buyer reserves, pays (mock), order and outbox committed, Debezium publishes, notification logged; one trace in Tempo; first Grafana dashboard (latency, errors, throughput) |
 | 2 | Correct under contention | Concurrency test: 5,000 buyers, 300 seats, exactly 300 sold; idempotency and payment-timeout tests pass |
+| 2b | CDC sinks (#53 to #56) | Table CDC on `orders`, catalog replica in a separate PostgreSQL database via the Debezium JDBC sink, SMT chain (unwrap, drop tombstones, route), sink dead-letter topic. Based on Fever's CDC posts |
 | 3 | Protect the front door + web page | Waiting room, gateway rate limiting, backpressure from consumer lag; Locust spike profile; small web page (concert list, waiting room queue position, live seats left, buy) |
 | 4 | Events and availability | Compacted availability topic, tombstones, clickstream collector fed by the web page, hot-partition drill; dashboard panels for consumer lag per partition and replication slot size |
 | 5 | Database depth | Seeded data, index and query-plan drill, TOAST and Debezium drill, physical vs logical rows notes, Cockroach ranges |
